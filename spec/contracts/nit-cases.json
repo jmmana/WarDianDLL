@@ -1,0 +1,12 @@
+[
+  {"nit":"123", "dv":null, "valid":true, "expectedDv":8, "clean":"123", "error":null},
+  {"nit":"000.123-8", "dv":8, "valid":true, "expectedDv":8, "clean":"000123", "error":null},
+  {"nit":"123-8", "dv":7, "valid":false, "expectedDv":8, "clean":"123", "error":"dv_mismatch"},
+  {"nit":"123-2", "dv":null, "valid":false, "expectedDv":8, "clean":"123", "error":"dv_mismatch"},
+  {"nit":"123", "dv":10, "valid":false, "expectedDv":8, "clean":"123", "error":"invalid_dv"},
+  {"nit":"123--8", "dv":null, "valid":false, "expectedDv":null, "clean":null, "error":"invalid_nit"},
+  {"nit":"１２３", "dv":null, "valid":false, "expectedDv":null, "clean":null, "error":"invalid_nit"},
+  {"nit":"0000000000000000", "dv":null, "valid":false, "expectedDv":null, "clean":null, "error":"invalid_nit"},
+  {"nit":"0", "dv":0, "valid":true, "expectedDv":0, "clean":"0", "error":null},
+  {"nit":"4", "dv":1, "valid":true, "expectedDv":1, "clean":"4", "error":null}
+]

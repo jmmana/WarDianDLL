@@ -1,0 +1,12 @@
+name: CI python
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - working-directory: packages/python
+        run: uv run --python 3.10 --extra dev pytest && uv build

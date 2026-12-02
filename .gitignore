@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bin/
+obj/
+*.nupkg
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
