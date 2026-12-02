@@ -1,0 +1,11 @@
+{
+  "catalog": "currencies",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - ISO 4217 Monedas",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "COP", "name": "Peso colombiano", "description": "Colombian Peso" },
+    { "code": "USD", "name": "Dólar estadounidense", "description": "US Dollar" },
+    { "code": "EUR", "name": "Euro", "description": "Euro" }
+  ]
+}

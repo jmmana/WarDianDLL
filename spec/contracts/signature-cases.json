@@ -1,0 +1,56 @@
+[
+  {
+    "id": "valid_signed",
+    "file": "valid_signed.xml",
+    "isValid": true,
+    "errorCode": null
+  },
+  {
+    "id": "tampered_digest",
+    "file": "tampered_digest.xml",
+    "isValid": false,
+    "errorCode": "signature_invalid"
+  },
+  {
+    "id": "tampered_content",
+    "file": "tampered_content.xml",
+    "isValid": false,
+    "errorCode": "signature_invalid"
+  },
+  {
+    "id": "expired_cert",
+    "file": "expired_cert.xml",
+    "isValid": false,
+    "errorCode": "certificate_expired"
+  },
+  {
+    "id": "not_yet_valid_cert",
+    "file": "not_yet_valid_cert.xml",
+    "isValid": false,
+    "errorCode": "certificate_expired"
+  },
+  {
+    "id": "missing_signature",
+    "file": "missing_signature.xml",
+    "isValid": false,
+    "errorCode": "signature_missing"
+  },
+  {
+    "id": "wrong_ref_uri",
+    "file": "wrong_ref_uri.xml",
+    "isValid": false,
+    "errorCode": "signature_invalid"
+  },
+  {
+    "id": "unsupported_algorithm",
+    "file": "unsupported_algorithm.xml",
+    "isValid": false,
+    "errorCode": "unsupported_algorithm"
+  },
+  {
+    "id": "wrapping_attack",
+    "file": "wrapping_attack.xml",
+    "isValid": false,
+    "errorCode": "signature_invalid"
+  }
+]

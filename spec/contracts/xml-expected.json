@@ -1,0 +1,156 @@
+{
+  "rules": {
+    "cufeExtraction": "Select cbc:UUID from the inner business document (Invoice, CreditNote, or DebitNote). For AttachedDocument, unwrap the inner XML from cac:Attachment/cac:ExternalReference/cbc:Description first.",
+    "issueDateTime": "Root business document cbc:IssueDate and cbc:IssueTime win over AttachedDocument envelope IssueDate/IssueTime.",
+    "maxInputBytes": 10485760,
+    "maxDepth": 64
+  },
+  "fixtures": [
+    {
+      "file": "invoice_standard.xml",
+      "structure": { "isValid": true, "documentType": "Invoice", "errorCode": null },
+      "document": {
+        "documentType": "Invoice",
+        "isAttachedDocument": false,
+        "number": "SETP990000123",
+        "prefix": "SETP",
+        "consecutive": "990000123",
+        "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+        "issueDate": "2026-12-01",
+        "issueTime": "14:35:10-05:00",
+        "dueDate": "2026-12-31",
+        "currency": "COP",
+        "environment": "Production",
+        "supplier": {
+          "nit": "900123456",
+          "dv": "8",
+          "registrationName": "WARLOCK CODE S.A.S",
+          "commercialName": "WarlockCode",
+          "taxLevelCodes": ["O-13", "O-23"],
+          "city": "Medellín",
+          "department": "Antioquia",
+          "countryCode": "CO",
+          "email": "facturacion@warlockcode.com"
+        },
+        "customer": {
+          "identificationType": "31",
+          "identificationNumber": "800987654",
+          "dv": "4",
+          "registrationName": "CLIENTE EMPRESARIAL S.A.S",
+          "email": "recepcion@cliente.com"
+        },
+        "totals": {
+          "lineExtensionAmount": "1000000.00",
+          "taxExclusiveAmount": "1000000.00",
+          "taxInclusiveAmount": "1190000.00",
+          "allowanceTotalAmount": "0.00",
+          "chargeTotalAmount": "0.00",
+          "payableAmount": "1190000.00"
+        },
+        "taxesCount": 1,
+        "withholdingsCount": 1,
+        "itemsCount": 1,
+        "dianValidation": null
+      },
+      "taxBreakdown": {
+        "documentTaxesCount": 1,
+        "lineTaxesCount": 1,
+        "withholdingsCount": 1,
+        "totalTaxesAmount": "190000.00",
+        "totalWithholdingsAmount": "25000.00",
+        "reconciled": true,
+        "warnings": []
+      },
+      "paymentAndRefs": {
+        "paymentType": "credito",
+        "paymentMeansId": "2",
+        "paymentMeansCode": "42",
+        "paymentDueDate": "2026-12-31",
+        "billingReferencesCount": 0,
+        "orderReferences": ["OC-2026-001"],
+        "despatchReferences": ["REM-2026-045"]
+      }
+    },
+    {
+      "file": "attached_document.xml",
+      "structure": { "isValid": true, "documentType": "Invoice", "errorCode": null },
+      "document": {
+        "documentType": "Invoice",
+        "isAttachedDocument": true,
+        "number": "SETP990000123",
+        "issueDate": "2026-12-01",
+        "issueTime": "14:35:10-05:00",
+        "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+        "dianValidation": {
+          "validated": true,
+          "responseCode": "02",
+          "statusDescription": "Documento validado por la DIAN",
+          "validationDate": "2026-12-01T14:35:12-05:00"
+        }
+      }
+    },
+    {
+      "file": "credit_note.xml",
+      "structure": { "isValid": true, "documentType": "CreditNote", "errorCode": null },
+      "document": {
+        "documentType": "CreditNote",
+        "isAttachedDocument": false,
+        "number": "NC1001",
+        "currency": "USD",
+        "environment": "Production",
+        "totals": {
+          "payableAmount": "119000.00"
+        }
+      },
+      "paymentAndRefs": {
+        "paymentType": "contado",
+        "paymentMeansId": "1",
+        "paymentMeansCode": "10",
+        "billingReferencesCount": 1
+      }
+    },
+    {
+      "file": "debit_note.xml",
+      "structure": { "isValid": true, "documentType": "DebitNote", "errorCode": null },
+      "document": {
+        "documentType": "DebitNote",
+        "isAttachedDocument": false,
+        "number": "ND2002",
+        "currency": "COP",
+        "environment": "Habilitation",
+        "totals": {
+          "allowanceTotalAmount": "500.00",
+          "chargeTotalAmount": "1000.00",
+          "payableAmount": "61570.00"
+        },
+        "taxesCount": 4,
+        "withholdingsCount": 2
+      },
+      "taxBreakdown": {
+        "totalTaxesAmount": "11070.00",
+        "totalWithholdingsAmount": "1625.00",
+        "reconciled": true
+      }
+    },
+    {
+      "file": "malformed.xml",
+      "structure": { "isValid": false, "documentType": null, "errorCode": "invalid_xml" }
+    },
+    {
+      "file": "dtd_bomb.xml",
+      "structure": { "isValid": false, "documentType": null, "errorCode": "invalid_xml" }
+    },
+    {
+      "file": "missing_uuid.xml",
+      "structure": { "isValid": false, "documentType": "Invoice", "errorCode": "missing_required_node" }
+    },
+    {
+      "file": "unknown_root.xml",
+      "structure": { "isValid": false, "documentType": null, "errorCode": "unsupported_document_type" }
+    },
+    {
+      "file": "deep_nesting.xml",
+      "structure": { "isValid": false, "documentType": null, "errorCode": "invalid_xml" }
+    }
+  ]
+}

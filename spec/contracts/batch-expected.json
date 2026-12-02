@@ -1,0 +1,79 @@
+{
+  "defaults": {
+    "maxDocuments": 100,
+    "maxEntryBytes": 10485760,
+    "maxTotalUncompressedBytes": 52428800,
+    "maxCompressionRatio": 100
+  },
+  "cases": [
+    {
+      "id": "xml_list_valid_and_invalid",
+      "kind": "xmlList",
+      "files": ["invoice_standard.xml", "credit_note.xml", "malformed.xml"],
+      "expected": {
+        "totalDocuments": 3,
+        "validDocuments": 2,
+        "invalidDocuments": 1,
+        "aggregatePayableAmount": "1309000.00",
+        "aggregateTaxAmount": "209000.00",
+        "errorCounts": {
+          "invalid_xml": 1
+        }
+      }
+    },
+    {
+      "id": "zip_valid_batch",
+      "kind": "zip",
+      "file": "valid_batch.zip",
+      "expected": {
+        "totalDocuments": 2,
+        "validDocuments": 2,
+        "invalidDocuments": 0,
+        "aggregatePayableAmount": "1309000.00",
+        "aggregateTaxAmount": "209000.00",
+        "errorCounts": {}
+      }
+    },
+    {
+      "id": "zip_mixed_batch",
+      "kind": "zip",
+      "file": "mixed_batch.zip",
+      "expected": {
+        "totalDocuments": 2,
+        "validDocuments": 1,
+        "invalidDocuments": 1,
+        "aggregatePayableAmount": "1190000.00",
+        "aggregateTaxAmount": "190000.00",
+        "errorCounts": {
+          "invalid_xml": 1
+        }
+      }
+    },
+    {
+      "id": "zip_slip_rejected",
+      "kind": "zip",
+      "file": "zip_slip.zip",
+      "expected": {
+        "totalDocuments": 0,
+        "validDocuments": 0,
+        "invalidDocuments": 1,
+        "errorCounts": {
+          "invalid_zip": 1
+        }
+      }
+    },
+    {
+      "id": "zip_bomb_ratio_rejected",
+      "kind": "zip",
+      "file": "zip_bomb_ratio.zip",
+      "expected": {
+        "totalDocuments": 0,
+        "validDocuments": 0,
+        "invalidDocuments": 1,
+        "errorCounts": {
+          "invalid_zip": 1
+        }
+      }
+    }
+  ]
+}

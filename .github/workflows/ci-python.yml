@@ -1,12 +1,26 @@
 name: CI python
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths: ["packages/python/**", "spec/**", ".github/workflows/ci-python.yml"]
+  pull_request:
+    paths: ["packages/python/**", "spec/**", ".github/workflows/ci-python.yml"]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
       - working-directory: packages/python
-        run: uv run --python 3.10 --extra dev pytest && uv build
+        run: |
+          uv run --python ${{ matrix.python-version }} --extra dev ruff check src tests
+          uv run --python ${{ matrix.python-version }} --extra dev mypy src
+          uv run --python ${{ matrix.python-version }} --extra dev --extra crypto pytest
+          uv build

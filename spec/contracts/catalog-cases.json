@@ -1,0 +1,47 @@
+[
+  {
+    "id": "hit_tax_iva",
+    "catalog": "taxes",
+    "code": "01",
+    "found": true,
+    "expectedName": "IVA",
+    "expectedVersion": "1.9",
+    "errorCode": null
+  },
+  {
+    "id": "hit_trim_case_fiscal",
+    "catalog": "fiscalResponsibilities",
+    "code": " o-13 ",
+    "found": true,
+    "expectedName": "Gran contribuyente",
+    "expectedVersion": "1.9",
+    "errorCode": null
+  },
+  {
+    "id": "hit_radian_033",
+    "catalog": "radianEvents",
+    "code": "033",
+    "found": true,
+    "expectedName": "Aceptación expresa",
+    "expectedVersion": "1.9",
+    "errorCode": null
+  },
+  {
+    "id": "miss_code",
+    "catalog": "taxes",
+    "code": "999",
+    "found": false,
+    "expectedName": null,
+    "expectedVersion": "1.9",
+    "errorCode": "code_unknown"
+  },
+  {
+    "id": "miss_catalog",
+    "catalog": "unknownCatalog",
+    "code": "01",
+    "found": false,
+    "expectedName": null,
+    "expectedVersion": null,
+    "errorCode": "catalog_unknown"
+  }
+]

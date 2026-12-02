@@ -1,0 +1,18 @@
+{
+  "catalog": "paymentMeans",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.3.4.2 Medios de Pago",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "1", "name": "Instrumento no definido", "description": "Medio de pago no definido" },
+    { "code": "10", "name": "Efectivo", "description": "Pago en efectivo" },
+    { "code": "20", "name": "Cheque", "description": "Cheque" },
+    { "code": "31", "name": "Transferencia Débito", "description": "Transferencia bancaria débito" },
+    { "code": "42", "name": "Consignación bancaria", "description": "Consignación / transferencia bancaria" },
+    { "code": "45", "name": "Transferencia Crédito Bancario", "description": "Transferencia crédito ACH" },
+    { "code": "47", "name": "Transferencia Débito Bancario", "description": "Transferencia débito bancario" },
+    { "code": "48", "name": "Tarjeta Crédito", "description": "Tarjeta de crédito" },
+    { "code": "49", "name": "Tarjeta Débito", "description": "Tarjeta débito" },
+    { "code": "ZZZ", "name": "Acuerdo mutuo", "description": "Otro medio acordado" }
+  ]
+}

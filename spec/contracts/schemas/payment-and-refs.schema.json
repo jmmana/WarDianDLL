@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/payment-and-refs.schema.json",
+  "title": "PaymentAndRefs",
+  "type": "object",
+  "required": [
+    "paymentType",
+    "paymentMeansId",
+    "paymentMeansCode",
+    "paymentDueDate",
+    "billingReferences",
+    "orderReferences",
+    "despatchReferences"
+  ],
+  "properties": {
+    "paymentType": { "type": ["string", "null"], "enum": ["contado", "credito", null] },
+    "paymentMeansId": { "type": ["string", "null"] },
+    "paymentMeansCode": { "type": ["string", "null"] },
+    "paymentDueDate": { "type": ["string", "null"] },
+    "billingReferences": { "type": "array", "items": { "type": "object" } },
+    "orderReferences": { "type": "array", "items": { "type": "object" } },
+    "despatchReferences": { "type": "array", "items": { "type": "object" } }
+  }
+}

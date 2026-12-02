@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/batch-report.schema.json",
+  "title": "BatchReport",
+  "type": "object",
+  "required": [
+    "totalDocuments",
+    "validDocuments",
+    "invalidDocuments",
+    "aggregatePayableAmount",
+    "aggregateTaxAmount",
+    "errorCounts",
+    "documents"
+  ],
+  "properties": {
+    "totalDocuments": { "type": "integer" },
+    "validDocuments": { "type": "integer" },
+    "invalidDocuments": { "type": "integer" },
+    "aggregatePayableAmount": { "type": "string" },
+    "aggregateTaxAmount": { "type": "string" },
+    "errorCounts": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "documents": { "type": "array", "items": { "type": "object" } }
+  }
+}

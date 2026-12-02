@@ -26,18 +26,18 @@ WarDianDLL es un monorepo de **WarlockCode** para integrar operaciones sobre doc
 | Validar NIT con DV opcional | `ValidateNit` | Implementada |
 | Calcular DV por módulo 11 | `CalculateVerificationDigit` | Implementada |
 | Normalizar NIT en cuatro formatos | `NormalizeNit` | Implementada |
-| Extraer campos del QR | `ParseQrUrl` | Planificada |
-| Verificar CUFE o CUDE | `VerifyCufeOrCude` | Planificada |
-| Leer factura, notas y contenedor UBL 2.1 | `ParseDianXml` | Planificada |
-| Separar impuestos trasladados y retenciones | `ExtractTaxesBreakdown` | Planificada |
-| Extraer pagos y referencias | `ExtractPaymentAndRefs` | Planificada |
-| Revisar estructura mínima de XML | `ValidateXmlStructure` | Planificada |
-| Consultar catálogos sin conexión | `LookupCatalogCode` | Planificada |
-| Inspeccionar certificado y referencias firmadas | `VerifyOfficialSigningCertificates` | Planificada |
-| Auditar lotes de XML y ZIP | `BatchValidateInvoices` | Planificada |
-| Consultar CUFE/CUDE con CAPTCHA humano | `StartCufeLookup` / `CompleteCufeLookup` | Planificada |
-| Consultar estado de RUT con CAPTCHA humano | `StartRutStatusLookup` / `CompleteRutStatusLookup` | Planificada |
-| Descargar XML o PDF disponible por CUFE | `DownloadPublicXmlOrPdfByCufe` | Planificada |
+| Extraer campos del QR | `ParseQrUrl` | Implementada |
+| Verificar CUFE o CUDE | `VerifyCufeOrCude` | Implementada |
+| Leer factura, notas y contenedor UBL 2.1 | `ParseDianXml` | Implementada |
+| Separar impuestos trasladados y retenciones | `ExtractTaxesBreakdown` | Implementada |
+| Extraer pagos y referencias | `ExtractPaymentAndRefs` | Implementada |
+| Revisar estructura mínima de XML | `ValidateXmlStructure` | Implementada |
+| Consultar catálogos sin conexión | `LookupCatalogCode` | Implementada |
+| Inspeccionar certificado y referencias firmadas | `VerifyOfficialSigningCertificates` | Implementada |
+| Auditar lotes de XML y ZIP | `BatchValidateInvoices` | Implementada |
+| Consultar CUFE/CUDE con CAPTCHA humano | `StartCufeLookup` / `CompleteCufeLookup` | Diferida (ADR 0004) |
+| Consultar estado de RUT con CAPTCHA humano | `StartRutStatusLookup` / `CompleteRutStatusLookup` | Diferida (ADR 0004) |
+| Descargar XML o PDF disponible por CUFE | `DownloadPublicXmlOrPdfByCufe` | Diferida (ADR 0004) |
 
 Los nombres de la tabla usan C#. El SDK de Node usa `camelCase` y Python usa `snake_case`.
 

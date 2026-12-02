@@ -3,8 +3,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
   calculateVerificationDigit,
+  extractPaymentAndRefs,
+  extractTaxesBreakdown,
+  lookupCatalogCode,
   normalizeNit,
+  parseDianXml,
+  parseQrUrl,
   validateNit,
+  validateXmlStructure,
+  verifyCufeOrCude,
+  verifyOfficialSigningCertificates,
+  type CufeVerificationInput,
   type NitFormat,
 } from "./packages/node/src/index.js";
 
@@ -42,7 +51,7 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
 
     req.on("data", (chunk: Buffer) => {
       totalBytes += chunk.length;
-      if (totalBytes > 65536) {
+      if (totalBytes > 262144) {
         reject(new RangeError("Request body too large."));
         req.destroy();
         return;
@@ -137,6 +146,12 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+  if (method === "GET" && url.pathname === "/api/sample-xml") {
+    const sample = readFileSync(path.resolve(process.cwd(), "spec/fixtures/xml/invoice_standard.xml"), "utf8");
+    sendJson(res, 200, { xml: sample });
+    return;
+  }
+
   if (method === "POST" && url.pathname === "/api/nit/validate") {
     try {
       const body = await readJsonBody(req);
@@ -196,6 +211,80 @@ const server = createServer(async (req, res) => {
       sendJson(res, 400, {
         error: err instanceof Error ? err.message : "Invalid NIT input.",
       });
+    }
+    return;
+  }
+
+  if (method === "POST" && url.pathname === "/api/qr/parse") {
+    try {
+      const body = await readJsonBody(req);
+      if (typeof body.qr !== "string") {
+        sendJson(res, 400, { error: "Field 'qr' must be a string." });
+        return;
+      }
+      sendJson(res, 200, parseQrUrl(body.qr));
+    } catch (err) {
+      sendJson(res, 400, { error: err instanceof Error ? err.message : "Invalid QR payload." });
+    }
+    return;
+  }
+
+  if (method === "POST" && url.pathname === "/api/cufe/verify") {
+    try {
+      const body = await readJsonBody(req);
+      const input = body.input as CufeVerificationInput;
+      const expectedHash = String(body.expectedHash ?? "");
+      sendJson(res, 200, verifyCufeOrCude(input, expectedHash, { debug: true }));
+    } catch (err) {
+      sendJson(res, 400, { error: err instanceof Error ? err.message : "Invalid CUFE payload." });
+    }
+    return;
+  }
+
+  if (method === "POST" && url.pathname === "/api/xml/parse") {
+    try {
+      const body = await readJsonBody(req);
+      if (typeof body.xml !== "string") {
+        sendJson(res, 400, { error: "Field 'xml' must be a string." });
+        return;
+      }
+      const structure = validateXmlStructure(body.xml);
+      if (!structure.isValid) {
+        sendJson(res, 200, { structure, document: null });
+        return;
+      }
+      const document = parseDianXml(body.xml);
+      const taxBreakdown = extractTaxesBreakdown(document);
+      const paymentAndRefs = extractPaymentAndRefs(body.xml);
+      sendJson(res, 200, { structure, document, taxBreakdown, paymentAndRefs });
+    } catch (err) {
+      sendJson(res, 400, { error: err instanceof Error ? err.message : "Invalid XML payload." });
+    }
+    return;
+  }
+
+  if (method === "POST" && url.pathname === "/api/catalogs/lookup") {
+    try {
+      const body = await readJsonBody(req);
+      const catalog = String(body.catalog ?? "");
+      const code = String(body.code ?? "");
+      sendJson(res, 200, lookupCatalogCode(catalog, code));
+    } catch (err) {
+      sendJson(res, 400, { error: err instanceof Error ? err.message : "Invalid catalog request." });
+    }
+    return;
+  }
+
+  if (method === "POST" && url.pathname === "/api/security/verify") {
+    try {
+      const body = await readJsonBody(req);
+      if (typeof body.xml !== "string") {
+        sendJson(res, 400, { error: "Field 'xml' must be a string." });
+        return;
+      }
+      sendJson(res, 200, verifyOfficialSigningCertificates(body.xml));
+    } catch (err) {
+      sendJson(res, 400, { error: err instanceof Error ? err.message : "Invalid security request." });
     }
     return;
   }

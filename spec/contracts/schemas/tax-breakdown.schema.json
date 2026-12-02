@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/tax-breakdown.schema.json",
+  "title": "TaxBreakdown",
+  "type": "object",
+  "required": [
+    "documentTaxes",
+    "lineTaxes",
+    "withholdings",
+    "totalTaxesAmount",
+    "totalWithholdingsAmount",
+    "reconciled",
+    "warnings"
+  ],
+  "properties": {
+    "documentTaxes": { "type": "array", "items": { "type": "object" } },
+    "lineTaxes": { "type": "array", "items": { "type": "object" } },
+    "withholdings": { "type": "array", "items": { "type": "object" } },
+    "totalTaxesAmount": { "type": "string" },
+    "totalWithholdingsAmount": { "type": "string" },
+    "reconciled": { "type": "boolean" },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

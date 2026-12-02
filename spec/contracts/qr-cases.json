@@ -1,0 +1,135 @@
+[
+  {
+    "id": "qr_https_invoice_valid",
+    "input": "https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0&NumFac=SETP990000123&FecFac=2026-12-01&HorFac=14:35:10-05:00&NitFac=900123456&DocAdq=800987654&ValFac=1000000.00&ValIva=190000.00&ValOtroIm=0.00&ValTolFac=1190000.00&CUFE=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+    "isValid": true,
+    "errorCode": null,
+    "expected": {
+      "numFac": "SETP990000123",
+      "fecFac": "2026-12-01",
+      "horFac": "14:35:10-05:00",
+      "nitFac": "900123456",
+      "docAdq": "800987654",
+      "valFac": "1000000.00",
+      "valIva": "190000.00",
+      "valOtroIm": "0.00",
+      "valTolFac": "1190000.00",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "verificationUrl": "https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0"
+    }
+  },
+  {
+    "id": "qr_url_encoded_cude",
+    "input": "https://catalogo-vpfe-hab.dian.gov.co/document/searchqr?NumFac=NC1001&FecFac=2026-12-01&HorFac=16%3A05%3A00-05%3A00&NitFac=900123456&DocAdq=800987654&ValFac=100000.00&ValIva=19000.00&ValOtroIm=0.00&ValTolFac=119000.00&CUDE=de593be0c98026c2101b9ba8ef025a2c5acca2aead651596589992fb6283349431c75e8d3f8784b9ea4cf7c84401fb2d",
+    "isValid": true,
+    "errorCode": null,
+    "expected": {
+      "numFac": "NC1001",
+      "fecFac": "2026-12-01",
+      "horFac": "16:05:00-05:00",
+      "nitFac": "900123456",
+      "docAdq": "800987654",
+      "valFac": "100000.00",
+      "valIva": "19000.00",
+      "valOtroIm": "0.00",
+      "valTolFac": "119000.00",
+      "cufe": "de593be0c98026c2101b9ba8ef025a2c5acca2aead651596589992fb6283349431c75e8d3f8784b9ea4cf7c84401fb2d",
+      "verificationUrl": "https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=de593be0c98026c2101b9ba8ef025a2c5acca2aead651596589992fb6283349431c75e8d3f8784b9ea4cf7c84401fb2d"
+    }
+  },
+  {
+    "id": "qr_multiline_legacy",
+    "input": "NumFac: FE1001\nFecFac: 2026-12-01\nHorFac: 10:00:00-05:00\nNitFac: 900555666\nDocAdq: 800111222\nValFac: 250000.00\nValIva: 0.00\nValOtroIm: 0.00\nValTolFac: 250000.00\nCUFE: 6807ff1cce4caaa3599d0e925158645143a0616abef980dd85f7d827dbb58ed38f716ada5280e51dd4bae71269e925be\nURL: https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=6807ff1cce4caaa3599d0e925158645143a0616abef980dd85f7d827dbb58ed38f716ada5280e51dd4bae71269e925be",
+    "isValid": true,
+    "errorCode": null,
+    "expected": {
+      "numFac": "FE1001",
+      "fecFac": "2026-12-01",
+      "horFac": "10:00:00-05:00",
+      "nitFac": "900555666",
+      "docAdq": "800111222",
+      "valFac": "250000.00",
+      "valIva": "0.00",
+      "valOtroIm": "0.00",
+      "valTolFac": "250000.00",
+      "cufe": "6807ff1cce4caaa3599d0e925158645143a0616abef980dd85f7d827dbb58ed38f716ada5280e51dd4bae71269e925be",
+      "verificationUrl": "https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=6807ff1cce4caaa3599d0e925158645143a0616abef980dd85f7d827dbb58ed38f716ada5280e51dd4bae71269e925be"
+    }
+  },
+  {
+    "id": "qr_untrusted_http_host",
+    "input": "http://evil.example.com/qr?NumFac=SETP990000123&FecFac=2026-12-01&HorFac=14:35:10-05:00&NitFac=900123456&DocAdq=800987654&ValFac=1000000.00&ValIva=190000.00&ValOtroIm=0.00&ValTolFac=1190000.00&CUFE=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+    "isValid": false,
+    "errorCode": "untrusted_qr_host",
+    "expected": {
+      "numFac": "SETP990000123",
+      "fecFac": "2026-12-01",
+      "horFac": "14:35:10-05:00",
+      "nitFac": "900123456",
+      "docAdq": "800987654",
+      "valFac": "1000000.00",
+      "valIva": "190000.00",
+      "valOtroIm": "0.00",
+      "valTolFac": "1190000.00",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "verificationUrl": null
+    }
+  },
+  {
+    "id": "qr_missing_required_fields",
+    "input": "https://catalogo-vpfe.dian.gov.co/document/searchqr?NumFac=SETP1&NitFac=900123456",
+    "isValid": false,
+    "errorCode": "invalid_qr",
+    "expected": {
+      "numFac": "SETP1",
+      "fecFac": null,
+      "horFac": null,
+      "nitFac": "900123456",
+      "docAdq": null,
+      "valFac": null,
+      "valIva": null,
+      "valOtroIm": null,
+      "valTolFac": null,
+      "cufe": null,
+      "verificationUrl": null
+    }
+  },
+  {
+    "id": "qr_duplicate_fields",
+    "input": "https://catalogo-vpfe.dian.gov.co/document/searchqr?NumFac=A1&NumFac=A2&FecFac=2026-12-01&HorFac=14:35:10-05:00&NitFac=900123456&DocAdq=800987654&ValFac=100.00&ValIva=19.00&ValOtroIm=0.00&ValTolFac=119.00&CUFE=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+    "isValid": false,
+    "errorCode": "invalid_qr",
+    "expected": {
+      "numFac": null,
+      "fecFac": null,
+      "horFac": null,
+      "nitFac": null,
+      "docAdq": null,
+      "valFac": null,
+      "valIva": null,
+      "valOtroIm": null,
+      "valTolFac": null,
+      "cufe": null,
+      "verificationUrl": null
+    }
+  },
+  {
+    "id": "qr_malformed_empty",
+    "input": "not a dian qr payload",
+    "isValid": false,
+    "errorCode": "invalid_qr",
+    "expected": {
+      "numFac": null,
+      "fecFac": null,
+      "horFac": null,
+      "nitFac": null,
+      "docAdq": null,
+      "valFac": null,
+      "valIva": null,
+      "valOtroIm": null,
+      "valTolFac": null,
+      "cufe": null,
+      "verificationUrl": null
+    }
+  }
+]

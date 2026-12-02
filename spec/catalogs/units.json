@@ -1,0 +1,15 @@
+{
+  "catalog": "units",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.3.6 Unidades de Medida (UN/ECE Rec 20)",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "94", "name": "Unidad", "description": "Unidad estándar" },
+    { "code": "EA", "name": "Cada uno", "description": "Each" },
+    { "code": "HUR", "name": "Hora", "description": "Hora" },
+    { "code": "DAY", "name": "Día", "description": "Día" },
+    { "code": "KGM", "name": "Kilogramo", "description": "Kilogramo" },
+    { "code": "LTR", "name": "Litro", "description": "Litro" },
+    { "code": "MTR", "name": "Metro", "description": "Metro" }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0",
+  "codes": [
+    {
+      "code": "invalid_nit",
+      "module": "nit",
+      "description": "Input failed the NIT or embedded-DV format check."
+    },
+    {
+      "code": "invalid_dv",
+      "module": "nit",
+      "description": "Explicit verification digit is outside 0-9 or is not an integer."
+    },
+    {
+      "code": "dv_mismatch",
+      "module": "nit",
+      "description": "Supplied verification digit differs from calculated DV, or explicit and embedded DVs disagree."
+    },
+    {
+      "code": "invalid_qr",
+      "module": "cufe",
+      "description": "QR payload is malformed or missing required DIAN parameters."
+    },
+    {
+      "code": "untrusted_qr_host",
+      "module": "cufe",
+      "description": "QR URL uses a non-HTTPS scheme or an unexpected non-DIAN host."
+    },
+    {
+      "code": "invalid_input",
+      "module": "cufe",
+      "description": "CUFE/CUDE input model or expected hash has invalid format or missing fields."
+    },
+    {
+      "code": "hash_mismatch",
+      "module": "cufe",
+      "description": "Computed SHA-384 CUFE/CUDE digest does not match expectedHash."
+    },
+    {
+      "code": "invalid_xml",
+      "module": "xml",
+      "description": "XML payload is malformed, contains prohibited DTD/ENTITY declarations, or exceeds size/depth limits."
+    },
+    {
+      "code": "unsupported_document_type",
+      "module": "xml",
+      "description": "Root XML element or UBL namespace is not Invoice, CreditNote, DebitNote, or AttachedDocument."
+    },
+    {
+      "code": "missing_required_node",
+      "module": "xml",
+      "description": "Required UBL/DIAN node (UUID/CUFE, supplier, customer, totals, or line item) is missing."
+    },
+    {
+      "code": "catalog_unknown",
+      "module": "catalogs",
+      "description": "Requested catalog identifier is not registered."
+    },
+    {
+      "code": "code_unknown",
+      "module": "catalogs",
+      "description": "Code was not found in the requested DIAN catalog."
+    },
+    {
+      "code": "signature_missing",
+      "module": "security",
+      "description": "No ds:Signature element was found in the XML document."
+    },
+    {
+      "code": "signature_invalid",
+      "module": "security",
+      "description": "DigestValue, SignatureValue, wrapping check, or algorithm policy validation failed."
+    },
+    {
+      "code": "certificate_expired",
+      "module": "security",
+      "description": "Signer X.509 certificate is not valid at the document issue date."
+    },
+    {
+      "code": "unsupported_algorithm",
+      "module": "security",
+      "description": "XML signature uses an unsupported canonicalization, digest, or signing algorithm."
+    },
+    {
+      "code": "session_expired",
+      "module": "portal",
+      "description": "Portal sessionToken is expired, tampered, or bound to a different lookup target."
+    },
+    {
+      "code": "captcha_rejected",
+      "module": "portal",
+      "description": "Portal rejected the human-supplied CAPTCHA solution."
+    },
+    {
+      "code": "portal_unavailable",
+      "module": "portal",
+      "description": "DIAN portal returned an HTTP/network error or invalid response."
+    },
+    {
+      "code": "document_not_found",
+      "module": "portal",
+      "description": "Portal reported that the requested CUFE or NIT has no matching public document."
+    },
+    {
+      "code": "invalid_zip",
+      "module": "batch",
+      "description": "Batch ZIP input violated entry count, uncompressed size, compression ratio, or path safety bounds."
+    }
+  ]
+}

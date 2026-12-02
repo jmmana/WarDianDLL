@@ -26,18 +26,18 @@ WarDianDLL is a **WarlockCode** monorepo for integrating Colombian electronic do
 | Validate NIT and optional DV | `ValidateNit` | Implemented |
 | Calculate the modulo-11 check digit | `CalculateVerificationDigit` | Implemented |
 | Normalize NIT into four formats | `NormalizeNit` | Implemented |
-| Parse invoicing QR data | `ParseQrUrl` | Planned |
-| Verify CUFE/CUDE document hashes | `VerifyCufeOrCude` | Planned |
-| Parse UBL 2.1 invoices, notes, and envelopes | `ParseDianXml` | Planned |
-| Extract taxes and withholdings | `ExtractTaxesBreakdown` | Planned |
-| Extract payment data and document references | `ExtractPaymentAndRefs` | Planned |
-| Check required XML structure | `ValidateXmlStructure` | Planned |
-| Look up offline DIAN catalogs | `LookupCatalogCode` | Planned |
-| Inspect certificates and signed XML references | `VerifyOfficialSigningCertificates` | Planned |
-| Audit XML and ZIP batches | `BatchValidateInvoices` | Planned |
-| Look up CUFE/CUDE with human CAPTCHA input | `StartCufeLookup` / `CompleteCufeLookup` | Planned |
-| Look up RUT status with human CAPTCHA input | `StartRutStatusLookup` / `CompleteRutStatusLookup` | Planned |
-| Download available public XML or PDF by CUFE | `DownloadPublicXmlOrPdfByCufe` | Planned |
+| Parse invoicing QR data | `ParseQrUrl` | Implemented |
+| Verify CUFE/CUDE document hashes | `VerifyCufeOrCude` | Implemented |
+| Parse UBL 2.1 invoices, notes, and envelopes | `ParseDianXml` | Implemented |
+| Extract taxes and withholdings | `ExtractTaxesBreakdown` | Implemented |
+| Extract payment data and document references | `ExtractPaymentAndRefs` | Implemented |
+| Check required XML structure | `ValidateXmlStructure` | Implemented |
+| Look up offline DIAN catalogs | `LookupCatalogCode` | Implemented |
+| Inspect certificates and signed XML references | `VerifyOfficialSigningCertificates` | Implemented |
+| Audit XML and ZIP batches | `BatchValidateInvoices` | Implemented |
+| Look up CUFE/CUDE with human CAPTCHA input | `StartCufeLookup` / `CompleteCufeLookup` | Deferred (ADR 0004) |
+| Look up RUT status with human CAPTCHA input | `StartRutStatusLookup` / `CompleteRutStatusLookup` | Deferred (ADR 0004) |
+| Download available public XML or PDF by CUFE | `DownloadPublicXmlOrPdfByCufe` | Deferred (ADR 0004) |
 
 API names above use C# casing. Node.js uses `camelCase`, and Python uses `snake_case`.
 

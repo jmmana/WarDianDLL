@@ -1,0 +1,28 @@
+{
+  "catalog": "taxes",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico Factura Electrónica v1.9 (Res. 000165/2023) - Tabla 13.2.2 Tributos",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "01", "name": "IVA", "description": "Impuesto sobre las Ventas" },
+    { "code": "02", "name": "IC", "description": "Impuesto al Consumo" },
+    { "code": "03", "name": "ICA", "description": "Impuesto de Industria y Comercio" },
+    { "code": "04", "name": "INC", "description": "Impuesto Nacional al Consumo" },
+    { "code": "05", "name": "ReteIVA", "description": "Retención sobre el IVA" },
+    { "code": "06", "name": "ReteFuente", "description": "Retención en la fuente por renta" },
+    { "code": "07", "name": "ReteICA", "description": "Retención por ICA" },
+    { "code": "08", "name": "IC Porcentual", "description": "Impuesto al Consumo Departamental Porcentual" },
+    { "code": "20", "name": "FtoHorticultura", "description": "Cuota de Fomento Hortifrutícola" },
+    { "code": "21", "name": "Timbre", "description": "Impuesto de Timbre" },
+    { "code": "22", "name": "INC Bolsas", "description": "Impuesto Nacional al Consumo de Bolsa Plástica" },
+    { "code": "23", "name": "INCarbono", "description": "Impuesto Nacional al Carbono" },
+    { "code": "24", "name": "INCombustibles", "description": "Impuesto Nacional a los Combustibles" },
+    { "code": "25", "name": "Sobretasa Combustibles", "description": "Sobretasa a los combustibles" },
+    { "code": "26", "name": "Sordicom", "description": "Contribución minoristas" },
+    { "code": "32", "name": "ICL", "description": "Impuesto al consumo de licores" },
+    { "code": "33", "name": "INPP", "description": "Impuesto nacional productos plásticos de un solo uso" },
+    { "code": "34", "name": "IBUA", "description": "Impuesto a las bebidas ultraprocesadas azucaradas" },
+    { "code": "35", "name": "ICUI", "description": "Impuesto a los productos comestibles ultraprocesados" },
+    { "code": "ZZ", "name": "Nombre de la figura tributaria", "description": "Otros tributos" }
+  ]
+}

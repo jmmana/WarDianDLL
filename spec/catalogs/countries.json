@@ -1,0 +1,12 @@
+{
+  "catalog": "countries",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - ISO 3166-1 Países",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "CO", "name": "Colombia", "description": "República de Colombia" },
+    { "code": "US", "name": "Estados Unidos", "description": "United States" },
+    { "code": "ES", "name": "España", "description": "Spain" },
+    { "code": "MX", "name": "México", "description": "Mexico" }
+  ]
+}

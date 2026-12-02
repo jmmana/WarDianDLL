@@ -1,0 +1,12 @@
+{
+  "catalog": "debitNoteConcepts",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.1.5 Conceptos de Nota Débito",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "1", "name": "Intereses", "description": "Intereses" },
+    { "code": "2", "name": "Gastos por cobrar", "description": "Gastos por cobrar" },
+    { "code": "3", "name": "Cambio del valor", "description": "Cambio del valor" },
+    { "code": "4", "name": "Otros", "description": "Otros conceptos de nota débito" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "catalog": "fiscalResponsibilities",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.2.6.1 Responsabilidades Fiscales",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "O-13", "name": "Gran contribuyente", "description": "Gran contribuyente" },
+    { "code": "O-15", "name": "Autorretenedor", "description": "Autorretenedor" },
+    { "code": "O-23", "name": "Agente de retención IVA", "description": "Agente de retención en el impuesto sobre las ventas" },
+    { "code": "O-47", "name": "Régimen simple de tributación", "description": "Régimen simple de tributación - SIMPLE" },
+    { "code": "R-99-PN", "name": "No aplica - Otros", "description": "No responsable / otros" }
+  ]
+}

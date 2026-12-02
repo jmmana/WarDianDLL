@@ -6,6 +6,7 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {
@@ -17,6 +18,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./core": {
+      "import": {
+        "types": "./dist/core/index.d.ts",
+        "default": "./dist/core/index.js"
+      },
+      "require": {
+        "types": "./dist/core/index.d.cts",
+        "default": "./dist/core/index.cjs"
+      }
+    },
     "./nit": {
       "import": {
         "types": "./dist/nit/index.d.ts",
@@ -25,6 +36,66 @@
       "require": {
         "types": "./dist/nit/index.d.cts",
         "default": "./dist/nit/index.cjs"
+      }
+    },
+    "./cufe": {
+      "import": {
+        "types": "./dist/cufe/index.d.ts",
+        "default": "./dist/cufe/index.js"
+      },
+      "require": {
+        "types": "./dist/cufe/index.d.cts",
+        "default": "./dist/cufe/index.cjs"
+      }
+    },
+    "./xml": {
+      "import": {
+        "types": "./dist/xml/index.d.ts",
+        "default": "./dist/xml/index.js"
+      },
+      "require": {
+        "types": "./dist/xml/index.d.cts",
+        "default": "./dist/xml/index.cjs"
+      }
+    },
+    "./catalogs": {
+      "import": {
+        "types": "./dist/catalogs/index.d.ts",
+        "default": "./dist/catalogs/index.js"
+      },
+      "require": {
+        "types": "./dist/catalogs/index.d.cts",
+        "default": "./dist/catalogs/index.cjs"
+      }
+    },
+    "./security": {
+      "import": {
+        "types": "./dist/security/index.d.ts",
+        "default": "./dist/security/index.js"
+      },
+      "require": {
+        "types": "./dist/security/index.d.cts",
+        "default": "./dist/security/index.cjs"
+      }
+    },
+    "./batch": {
+      "import": {
+        "types": "./dist/batch/index.d.ts",
+        "default": "./dist/batch/index.js"
+      },
+      "require": {
+        "types": "./dist/batch/index.d.cts",
+        "default": "./dist/batch/index.cjs"
+      }
+    },
+    "./portal": {
+      "import": {
+        "types": "./dist/portal/index.d.ts",
+        "default": "./dist/portal/index.js"
+      },
+      "require": {
+        "types": "./dist/portal/index.d.cts",
+        "default": "./dist/portal/index.cjs"
       }
     }
   },

@@ -6,12 +6,12 @@
     <title>WarDianDLL</title>
     <meta
       name="description"
-      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT validation, verification digit calculation, and normalization."
+      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT, QR, CUFE/CUDE, UBL 2.1 XML, catalogs, signatures, and batch validation."
     />
     <meta property="og:title" content="WarDianDLL" />
     <meta
       property="og:description"
-      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT validation, verification digit calculation, and normalization."
+      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT, QR, CUFE/CUDE, UBL 2.1 XML, catalogs, signatures, and batch validation."
     />
     <style>
       :root {
@@ -38,12 +38,12 @@
         line-height: 1.5;
       }
       main {
-        max-width: 960px;
+        max-width: 1040px;
         margin: 0 auto;
         padding: 32px 20px 64px;
       }
       header {
-        margin-bottom: 28px;
+        margin-bottom: 24px;
         border-bottom: 1px solid var(--border);
         padding-bottom: 16px;
       }
@@ -58,15 +58,19 @@
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
       }
       section.card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 8px;
         padding: 18px;
+        margin-bottom: 16px;
+      }
+      .grid section.card {
+        margin-bottom: 0;
       }
       h2 {
         margin: 0 0 12px;
@@ -80,14 +84,21 @@
         color: var(--muted);
       }
       input,
-      select {
+      select,
+      textarea {
         width: 100%;
         padding: 8px 10px;
         border: 1px solid var(--border);
         border-radius: 6px;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         margin-bottom: 12px;
         background: #fff;
+        font-family: inherit;
+      }
+      textarea {
+        min-height: 120px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
       }
       button {
         background: var(--accent);
@@ -108,9 +119,10 @@
         padding: 12px;
         border-radius: 6px;
         overflow-x: auto;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         margin: 12px 0 0;
         min-height: 72px;
+        max-height: 320px;
       }
       table {
         width: 100%;
@@ -160,7 +172,7 @@
       <header>
         <h1>WarDianDLL</h1>
         <p class="subtitle">
-          Colombian electronic invoicing tools (<code>@warlockcode/dian-helper</code>) — offline NIT &amp; verification digit (DV) SDK
+          Colombian electronic invoicing SDK workbench (<code>@warlockcode/dian-helper</code>) — NIT, QR, CUFE/CUDE, UBL 2.1 XML, Catalogs &amp; Signatures
         </p>
       </header>
 
@@ -169,22 +181,12 @@
           <h2>validateNit(nit, dv?)</h2>
           <form id="validate-form">
             <label for="val-nit">NIT</label>
-            <input id="val-nit" type="text" value="000.123-8" required />
+            <input id="val-nit" type="text" value="900.123.456-8" required />
             <label for="val-dv">Explicit DV (optional)</label>
             <input id="val-dv" type="number" placeholder="Leave blank or enter 0-9" />
             <button type="submit">Validate NIT</button>
           </form>
           <pre id="validate-out"></pre>
-        </section>
-
-        <section class="card">
-          <h2>calculateVerificationDigit(nit)</h2>
-          <form id="calc-form">
-            <label for="calc-nit">Clean NIT (1-15 ASCII digits)</label>
-            <input id="calc-nit" type="text" value="000123" required />
-            <button type="submit">Calculate DV</button>
-          </form>
-          <pre id="calc-out"></pre>
         </section>
 
         <section class="card">
@@ -203,11 +205,57 @@
           </form>
           <pre id="norm-out"></pre>
         </section>
+
+        <section class="card">
+          <h2>lookupCatalogCode(catalog, code)</h2>
+          <form id="cat-form">
+            <label for="cat-name">Catalog</label>
+            <select id="cat-name">
+              <option value="taxes">taxes</option>
+              <option value="identificationTypes">identificationTypes</option>
+              <option value="paymentMeans">paymentMeans</option>
+              <option value="paymentForms">paymentForms</option>
+              <option value="fiscalResponsibilities">fiscalResponsibilities</option>
+              <option value="radianEvents">radianEvents</option>
+              <option value="creditNoteConcepts">creditNoteConcepts</option>
+              <option value="debitNoteConcepts">debitNoteConcepts</option>
+            </select>
+            <label for="cat-code">Code</label>
+            <input id="cat-code" type="text" value="01" required />
+            <button type="submit">Lookup Code</button>
+          </form>
+          <pre id="cat-out"></pre>
+        </section>
       </div>
 
       <section class="card">
+        <h2>parseQrUrl(qrString)</h2>
+        <form id="qr-form">
+          <label for="qr-input">DIAN QR URL or multiline payload</label>
+          <input
+            id="qr-input"
+            type="text"
+            value="https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0&NumFac=SETP990000123&FecFac=2026-12-01&HorFac=14:35:10-05:00&NitFac=900123456&DocAdq=800987654&ValFac=1000000.00&ValIva=190000.00&ValOtroIm=0.00&ValTolFac=1190000.00&CUFE=1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0"
+            required
+          />
+          <button type="submit">Parse QR</button>
+        </form>
+        <pre id="qr-out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>parseDianXml &amp; extractTaxesBreakdown</h2>
+        <form id="xml-form">
+          <label for="xml-input">UBL 2.1 XML (Invoice / CreditNote / DebitNote / AttachedDocument)</label>
+          <textarea id="xml-input"></textarea>
+          <button type="submit">Parse &amp; Reconcile XML</button>
+        </form>
+        <pre id="xml-out"></pre>
+      </section>
+
+      <section class="card">
         <div class="contracts-header">
-          <h2>Shared Contract Vectors (<code>spec/contracts/nit-cases.json</code>)</h2>
+          <h2>Shared NIT Contract Vectors (<code>spec/contracts/nit-cases.json</code>)</h2>
           <span id="contract-summary" class="subtitle">Loading...</span>
         </div>
         <table>
@@ -245,17 +293,38 @@
         document.getElementById("validate-out").textContent = JSON.stringify(result.data, null, 2);
       }
 
-      async function runCalc() {
-        const nit = document.getElementById("calc-nit").value;
-        const result = await postJson("/api/nit/calculate-dv", { nit });
-        document.getElementById("calc-out").textContent = JSON.stringify(result.data, null, 2);
-      }
-
       async function runNorm() {
         const nit = document.getElementById("norm-nit").value;
         const format = document.getElementById("norm-format").value;
         const result = await postJson("/api/nit/normalize", { nit, format });
         document.getElementById("norm-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function runCatalog() {
+        const catalog = document.getElementById("cat-name").value;
+        const code = document.getElementById("cat-code").value;
+        const result = await postJson("/api/catalogs/lookup", { catalog, code });
+        document.getElementById("cat-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function runQr() {
+        const qr = document.getElementById("qr-input").value;
+        const result = await postJson("/api/qr/parse", { qr });
+        document.getElementById("qr-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function runXml() {
+        const xml = document.getElementById("xml-input").value;
+        if (!xml.trim()) return;
+        const result = await postJson("/api/xml/parse", { xml });
+        document.getElementById("xml-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function loadSampleXml() {
+        const res = await fetch("/api/sample-xml");
+        const data = await res.json();
+        document.getElementById("xml-input").value = data.xml || "";
+        await runXml();
       }
 
       async function loadContracts() {
@@ -295,18 +364,28 @@
         e.preventDefault();
         runValidate();
       });
-      document.getElementById("calc-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        runCalc();
-      });
       document.getElementById("norm-form").addEventListener("submit", (e) => {
         e.preventDefault();
         runNorm();
       });
+      document.getElementById("cat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCatalog();
+      });
+      document.getElementById("qr-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runQr();
+      });
+      document.getElementById("xml-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runXml();
+      });
 
       runValidate();
-      runCalc();
       runNorm();
+      runCatalog();
+      runQr();
+      loadSampleXml();
       loadContracts();
     </script>
   </body>

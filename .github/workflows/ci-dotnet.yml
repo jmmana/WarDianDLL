@@ -1,14 +1,26 @@
 name: CI dotnet
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths: ["packages/dotnet/**", "spec/**", ".github/workflows/ci-dotnet.yml"]
+  pull_request:
+    paths: ["packages/dotnet/**", "spec/**", ".github/workflows/ci-dotnet.yml"]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet-version: ["8.0.x", "9.0.x"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
-      - run: dotnet test packages/dotnet/WarDianDLL.slnx -c Release
-      - run: dotnet pack packages/dotnet/WarDianDLL.slnx -c Release
+          dotnet-version: ${{ matrix.dotnet-version }}
+          cache: true
+      - run: dotnet restore packages/dotnet/WarDianDLL.slnx
+      - run: dotnet format packages/dotnet/WarDianDLL.slnx --verify-no-changes
+      - run: dotnet build packages/dotnet/WarDianDLL.slnx -c Release -f netstandard2.0 --no-restore
+      - run: dotnet test packages/dotnet/WarDianDLL.slnx -c Release --no-restore
+      - run: dotnet pack packages/dotnet/src/WarlockCode.DianHelper/WarlockCode.DianHelper.csproj -c Release --no-build

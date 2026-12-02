@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/qr-data.schema.json",
+  "title": "QrData",
+  "type": "object",
+  "required": [
+    "isValid",
+    "numFac",
+    "fecFac",
+    "horFac",
+    "nitFac",
+    "docAdq",
+    "valFac",
+    "valIva",
+    "valOtroIm",
+    "valTolFac",
+    "cufe",
+    "verificationUrl",
+    "errorCode",
+    "errorMessage"
+  ],
+  "properties": {
+    "isValid": { "type": "boolean" },
+    "numFac": { "type": ["string", "null"] },
+    "fecFac": { "type": ["string", "null"] },
+    "horFac": { "type": ["string", "null"] },
+    "nitFac": { "type": ["string", "null"] },
+    "docAdq": { "type": ["string", "null"] },
+    "valFac": { "type": ["string", "null"] },
+    "valIva": { "type": ["string", "null"] },
+    "valOtroIm": { "type": ["string", "null"] },
+    "valTolFac": { "type": ["string", "null"] },
+    "cufe": { "type": ["string", "null"] },
+    "verificationUrl": { "type": ["string", "null"] },
+    "errorCode": { "type": ["string", "null"] },
+    "errorMessage": { "type": ["string", "null"] }
+  }
+}

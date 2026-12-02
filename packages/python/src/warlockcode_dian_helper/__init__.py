@@ -1,5 +1,95 @@
 """WarlockCode tools for Colombian electronic invoicing."""
 
+from .batch import BatchDocumentResult, BatchInputItem, BatchReport, BatchValidationOptions, batch_validate_invoices
+from .catalogs import CatalogLookupResult, CatalogName, lookup_catalog_code
+from .core import (
+    CaptchaChallenge,
+    DianCustomer,
+    DianDocument,
+    DianError,
+    DianLineItem,
+    DianPayment,
+    DianSupplier,
+    DianTaxEntry,
+    DianTotals,
+    DianValidation,
+)
+from .cufe import (
+    CufeTaxAmount,
+    CufeVerificationInput,
+    CufeVerificationResult,
+    QrData,
+    build_verification_url,
+    parse_qr_url,
+    verify_cufe_or_cude,
+)
 from .nit import NitValidationResult, calculate_verification_digit, normalize_nit, validate_nit
+from .portal import (
+    CufeLookupResult,
+    PublicDownloadResult,
+    RutStatusLookupResult,
+    complete_cufe_lookup,
+    complete_rut_status_lookup,
+    download_public_xml_or_pdf_by_cufe,
+    start_cufe_lookup,
+    start_rut_status_lookup,
+)
+from .security import SignatureVerificationResult, verify_official_signing_certificates
+from .xml import (
+    PaymentAndRefs,
+    TaxBreakdown,
+    XmlStructureValidationResult,
+    extract_payment_and_refs,
+    extract_taxes_breakdown,
+    parse_dian_xml,
+    validate_xml_structure,
+)
 
-__all__ = ["NitValidationResult", "calculate_verification_digit", "normalize_nit", "validate_nit"]
+__all__ = [
+    "BatchDocumentResult",
+    "BatchInputItem",
+    "BatchReport",
+    "BatchValidationOptions",
+    "CaptchaChallenge",
+    "CatalogLookupResult",
+    "CatalogName",
+    "CufeLookupResult",
+    "CufeTaxAmount",
+    "CufeVerificationInput",
+    "CufeVerificationResult",
+    "DianCustomer",
+    "DianDocument",
+    "DianError",
+    "DianLineItem",
+    "DianPayment",
+    "DianSupplier",
+    "DianTaxEntry",
+    "DianTotals",
+    "DianValidation",
+    "NitValidationResult",
+    "PaymentAndRefs",
+    "PublicDownloadResult",
+    "QrData",
+    "RutStatusLookupResult",
+    "SignatureVerificationResult",
+    "TaxBreakdown",
+    "XmlStructureValidationResult",
+    "batch_validate_invoices",
+    "build_verification_url",
+    "calculate_verification_digit",
+    "complete_cufe_lookup",
+    "complete_rut_status_lookup",
+    "download_public_xml_or_pdf_by_cufe",
+    "extract_payment_and_refs",
+    "extract_taxes_breakdown",
+    "lookup_catalog_code",
+    "normalize_nit",
+    "parse_dian_xml",
+    "parse_qr_url",
+    "start_cufe_lookup",
+    "start_rut_status_lookup",
+    "validate_nit",
+    "validate_xml_structure",
+    "verify_cufe_or_cude",
+    "verify_official_signing_certificates",
+]

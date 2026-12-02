@@ -1,0 +1,82 @@
+{
+  "deferred": true,
+  "adr": "docs/adr/0004-portal-access-spike.md",
+  "cufeCases": [
+    {
+      "id": "cufe_lookup_success",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "captchaText": "AB12C",
+      "mockStartResponse": {
+        "status": 200,
+        "captchaRequired": true,
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "mimeType": "image/png"
+      },
+      "mockCompleteResponse": {
+        "status": 200,
+        "body": {
+          "found": true,
+          "documentStatus": "Validado",
+          "events": [
+            { "code": "030", "name": "Acuse de recibo", "date": "2026-12-01T15:00:00-05:00" },
+            { "code": "033", "name": "Aceptación expresa", "date": "2026-12-01T16:00:00-05:00" }
+          ]
+        }
+      },
+      "expectedSuccess": true,
+      "expectedErrorCode": null
+    },
+    {
+      "id": "cufe_lookup_wrong_captcha",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "captchaText": "WRONG",
+      "mockStartResponse": {
+        "status": 200,
+        "captchaRequired": true,
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "mimeType": "image/png"
+      },
+      "mockCompleteResponse": {
+        "status": 400,
+        "body": { "error": "captcha_rejected" }
+      },
+      "expectedSuccess": false,
+      "expectedErrorCode": "captcha_rejected"
+    },
+    {
+      "id": "cufe_lookup_not_found",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "captchaText": "OK123",
+      "mockStartResponse": {
+        "status": 200,
+        "captchaRequired": true,
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "mimeType": "image/png"
+      },
+      "mockCompleteResponse": {
+        "status": 404,
+        "body": { "found": false }
+      },
+      "expectedSuccess": false,
+      "expectedErrorCode": "document_not_found"
+    },
+    {
+      "id": "cufe_lookup_portal_down",
+      "cufe": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+      "captchaText": "OK123",
+      "mockStartResponse": {
+        "status": 200,
+        "captchaRequired": true,
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "mimeType": "image/png"
+      },
+      "mockCompleteResponse": {
+        "status": 503,
+        "body": { "error": "upstream_unavailable" }
+      },
+      "expectedSuccess": false,
+      "expectedErrorCode": "portal_unavailable"
+    }
+  ],
+  "rutStatuses": ["ACTIVO", "SUSPENDIDO", "CANCELADO", "NO INSCRITO"]
+}

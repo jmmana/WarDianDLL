@@ -1,0 +1,20 @@
+{
+  "catalog": "identificationTypes",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.2.1 Tipos de Documento de Identificación",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "11", "name": "Registro civil", "description": "Registro civil de nacimiento" },
+    { "code": "12", "name": "Tarjeta de identidad", "description": "Tarjeta de identidad" },
+    { "code": "13", "name": "Cédula de ciudadanía", "description": "Cédula de ciudadanía" },
+    { "code": "21", "name": "Tarjeta de extranjería", "description": "Tarjeta de extranjería" },
+    { "code": "22", "name": "Cédula de extranjería", "description": "Cédula de extranjería" },
+    { "code": "31", "name": "NIT", "description": "Número de Identificación Tributaria" },
+    { "code": "41", "name": "Pasaporte", "description": "Pasaporte" },
+    { "code": "42", "name": "Documento de identificación extranjero", "description": "Documento extranjero" },
+    { "code": "47", "name": "PEP", "description": "Permiso Especial de Permanencia" },
+    { "code": "48", "name": "PPT", "description": "Permiso por Protección Temporal" },
+    { "code": "50", "name": "NIT de otro país", "description": "Identificación tributaria exterior" },
+    { "code": "91", "name": "NUIP", "description": "Número Único de Identificación Personal" }
+  ]
+}

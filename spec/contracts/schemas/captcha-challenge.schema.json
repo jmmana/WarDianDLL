@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/captcha-challenge.schema.json",
+  "title": "CaptchaChallenge",
+  "type": "object",
+  "required": ["sessionToken", "captchaRequired", "imageBase64", "mimeType", "expiresAt"],
+  "properties": {
+    "sessionToken": { "type": "string" },
+    "captchaRequired": { "type": "boolean" },
+    "imageBase64": { "type": ["string", "null"] },
+    "mimeType": { "type": ["string", "null"] },
+    "expiresAt": { "type": "string" }
+  }
+}

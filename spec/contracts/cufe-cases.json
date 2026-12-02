@@ -1,0 +1,184 @@
+[
+  {
+    "id": "cufe_invoice_prod_std",
+    "input": {
+      "documentType": "Invoice",
+      "environment": "1",
+      "number": "SETP990000123",
+      "issueDate": "2026-12-01",
+      "issueTime": "14:35:10-05:00",
+      "subtotalAmount": "1000000.00",
+      "taxes": [
+        { "code": "01", "amount": "190000.00" },
+        { "code": "04", "amount": "0.00" },
+        { "code": "03", "amount": "0.00" }
+      ],
+      "totalAmount": "1190000.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "fc8eac422eba16e22ffd8c6f94b3f40a6e38162c"
+    },
+    "expectedHash": "1471ac6716a46207c3ab642533dfd0a5792ab8918e66a8a5fe8bbc965e266c00caef16671c832ddf7ea41b9b46657fa0",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "SETP9900001232026-12-0114:35:10-05:001000000.0001190000.00040.00030.001190000.00900123456800987654fc8eac422eba16e22ffd8c6f94b3f40a6e38162c1"
+  },
+  {
+    "id": "cufe_invoice_hab_multi_tax",
+    "input": {
+      "documentType": "Invoice",
+      "environment": "2",
+      "number": "SETT50001",
+      "issueDate": "2026-12-01",
+      "issueTime": "09:15:00-05:00",
+      "subtotalAmount": "500000.00",
+      "taxes": [
+        { "code": "01", "amount": "95000.00" },
+        { "code": "04", "amount": "40000.00" },
+        { "code": "03", "amount": "5000.00" }
+      ],
+      "totalAmount": "640000.00",
+      "supplierNit": "900123456",
+      "customerId": "2222222222",
+      "secretKey": "cltec-hab-0001"
+    },
+    "expectedHash": "83E73853BF98A6E50A7CF364489F7C7694AE82D31F9A710AAE891781DDE65CC1B6F8AA2829B8957EE542F15271896AD2",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "SETT500012026-12-0109:15:00-05:00500000.000195000.000440000.00035000.00640000.009001234562222222222cltec-hab-00012"
+  },
+  {
+    "id": "cufe_invoice_zero_tax",
+    "input": {
+      "documentType": "Invoice",
+      "environment": "1",
+      "number": "FE1001",
+      "issueDate": "2026-12-01",
+      "issueTime": "10:00:00-05:00",
+      "subtotalAmount": "250000.00",
+      "taxes": [],
+      "totalAmount": "250000.00",
+      "supplierNit": "900555666",
+      "customerId": "800111222",
+      "secretKey": "fc8eac422eba16e22ffd8c6f94b3f40a6e38162c"
+    },
+    "expectedHash": "6807ff1cce4caaa3599d0e925158645143a0616abef980dd85f7d827dbb58ed38f716ada5280e51dd4bae71269e925be",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "FE10012026-12-0110:00:00-05:00250000.00010.00040.00030.00250000.00900555666800111222fc8eac422eba16e22ffd8c6f94b3f40a6e38162c1"
+  },
+  {
+    "id": "cude_credit_note_prod",
+    "input": {
+      "documentType": "CreditNote",
+      "environment": "1",
+      "number": "NC1001",
+      "issueDate": "2026-12-01",
+      "issueTime": "16:05:00-05:00",
+      "subtotalAmount": "100000.00",
+      "taxes": [
+        { "code": "01", "amount": "19000.00" }
+      ],
+      "totalAmount": "119000.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "753159"
+    },
+    "expectedHash": "de593be0c98026c2101b9ba8ef025a2c5acca2aead651596589992fb6283349431c75e8d3f8784b9ea4cf7c84401fb2d",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "NC10012026-12-0116:05:00-05:00100000.000119000.00040.00030.00119000.009001234568009876547531591"
+  },
+  {
+    "id": "cude_debit_note_hab",
+    "input": {
+      "documentType": "DebitNote",
+      "environment": "2",
+      "number": "ND2002",
+      "issueDate": "2026-12-01",
+      "issueTime": "17:20:30-05:00",
+      "subtotalAmount": "50000.00",
+      "taxes": [
+        { "code": "01", "amount": "9500.00" }
+      ],
+      "totalAmount": "59500.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "753159"
+    },
+    "expectedHash": "10ef4ad061d04a3e08f32a57648eb8e7b4011501f0a058804d4a42e98ec1ae97dbd0026e7bb7304c68ca4145dfd05e4b",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "ND20022026-12-0117:20:30-05:0050000.00019500.00040.00030.0059500.009001234568009876547531592"
+  },
+  {
+    "id": "cude_radian_event_prod",
+    "input": {
+      "documentType": "Event",
+      "environment": "1",
+      "number": "EV030-1",
+      "issueDate": "2026-12-01",
+      "issueTime": "18:00:00-05:00",
+      "subtotalAmount": "0.00",
+      "taxes": [],
+      "totalAmount": "0.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "753159"
+    },
+    "expectedHash": "a89ea13b2454377320433752b0e8f2abc10afb02afbc02757784972a125e2d97127bf1bd07dab326680f763c3a1e1ed8",
+    "expectedValid": true,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": null,
+    "expectedCanonical": "EV030-12026-12-0118:00:00-05:000.00010.00040.00030.000.009001234568009876547531591"
+  },
+  {
+    "id": "cufe_hash_mismatch",
+    "input": {
+      "documentType": "Invoice",
+      "environment": "1",
+      "number": "SETP990000123",
+      "issueDate": "2026-12-01",
+      "issueTime": "14:35:10-05:00",
+      "subtotalAmount": "1000000.00",
+      "taxes": [
+        { "code": "01", "amount": "190000.00" }
+      ],
+      "totalAmount": "1190000.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "fc8eac422eba16e22ffd8c6f94b3f40a6e38162c"
+    },
+    "expectedHash": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "expectedValid": false,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": "hash_mismatch",
+    "expectedCanonical": "SETP9900001232026-12-0114:35:10-05:001000000.0001190000.00040.00030.001190000.00900123456800987654fc8eac422eba16e22ffd8c6f94b3f40a6e38162c1"
+  },
+  {
+    "id": "cufe_invalid_expected_hash",
+    "input": {
+      "documentType": "Invoice",
+      "environment": "1",
+      "number": "SETP990000123",
+      "issueDate": "2026-12-01",
+      "issueTime": "14:35:10-05:00",
+      "subtotalAmount": "1000000.00",
+      "taxes": [],
+      "totalAmount": "1000000.00",
+      "supplierNit": "900123456",
+      "customerId": "800987654",
+      "secretKey": "fc8eac422eba16e22ffd8c6f94b3f40a6e38162c"
+    },
+    "expectedHash": "not-hex",
+    "expectedValid": false,
+    "expectedAlgorithm": "SHA-384",
+    "expectedErrorCode": "invalid_input",
+    "expectedCanonical": null
+  }
+]

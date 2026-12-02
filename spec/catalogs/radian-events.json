@@ -1,0 +1,13 @@
+{
+  "catalog": "radianEvents",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico RADIAN - Eventos de Título Valor",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "030", "name": "Acuse de recibo de Factura Electrónica de Venta", "description": "Acuse de recibo" },
+    { "code": "031", "name": "Reclamo de la Factura Electrónica de Venta", "description": "Reclamo comercial" },
+    { "code": "032", "name": "Recibo del bien y/o prestación del servicio", "description": "Recibo del bien o servicio" },
+    { "code": "033", "name": "Aceptación expresa", "description": "Aceptación expresa de la factura" },
+    { "code": "034", "name": "Aceptación tácita", "description": "Aceptación tácita transcurridos 3 días hábiles" }
+  ]
+}

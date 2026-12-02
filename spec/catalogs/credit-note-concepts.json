@@ -1,0 +1,14 @@
+{
+  "catalog": "creditNoteConcepts",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.1.4 Conceptos de Nota Crédito",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "1", "name": "Devolución parcial", "description": "Devolución parcial de los bienes y/o no aceptación parcial del servicio" },
+    { "code": "2", "name": "Anulación de factura electrónica", "description": "Anulación total de factura electrónica" },
+    { "code": "3", "name": "Rebaja o descuento parcial o total", "description": "Rebaja o descuento" },
+    { "code": "4", "name": "Ajuste de precio", "description": "Ajuste de precio" },
+    { "code": "5", "name": "Descuento comercial por pronto pago", "description": "Descuento por pronto pago" },
+    { "code": "6", "name": "Descuento comercial por volumen de ventas", "description": "Descuento por volumen" }
+  ]
+}

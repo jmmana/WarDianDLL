@@ -9,6 +9,9 @@
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
     <ProjectReference Include="../../src/WarlockCode.DianHelper/WarlockCode.DianHelper.csproj" />
+    <None Include="../../../../spec/contracts/*.json" Link="spec/contracts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../../spec/contracts/nit-cases.json" Link="nit-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../../spec/catalogs/*.json" Link="spec/catalogs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../../spec/fixtures/**/*" Link="spec/fixtures/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

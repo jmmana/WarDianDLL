@@ -1,0 +1,26 @@
+name: CI parity and security
+on:
+  push:
+    branches: [main]
+    paths: ["spec/**", "packages/**", "scripts/**", "README*.md", "docs/**"]
+  pull_request:
+    paths: ["spec/**", "packages/**", "scripts/**", "README*.md", "docs/**"]
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/validate-parity.py
+      - run: python3 -m unittest scripts/tests/test_scripts.py
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4

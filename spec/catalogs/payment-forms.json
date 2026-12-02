@@ -1,0 +1,10 @@
+{
+  "catalog": "paymentForms",
+  "version": "1.9",
+  "source": "DIAN Anexo Técnico v1.9 - Tabla 13.3.4.1 Formas de Pago",
+  "retrievedAt": "2026-12-02",
+  "items": [
+    { "code": "1", "name": "Contado", "description": "Pago de contado" },
+    { "code": "2", "name": "Crédito", "description": "Pago a crédito" }
+  ]
+}

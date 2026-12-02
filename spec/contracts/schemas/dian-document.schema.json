@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jmmana/WarDianDLL/spec/contracts/schemas/dian-document.schema.json",
+  "title": "DianDocument",
+  "type": "object",
+  "required": [
+    "documentType",
+    "isAttachedDocument",
+    "number",
+    "prefix",
+    "consecutive",
+    "cufe",
+    "issueDate",
+    "issueTime",
+    "dueDate",
+    "currency",
+    "environment",
+    "supplier",
+    "customer",
+    "totals",
+    "taxes",
+    "withholdings",
+    "payment",
+    "items",
+    "dianValidation"
+  ],
+  "properties": {
+    "documentType": {
+      "type": "string",
+      "enum": ["Invoice", "CreditNote", "DebitNote"]
+    },
+    "isAttachedDocument": { "type": "boolean" },
+    "number": { "type": "string" },
+    "prefix": { "type": ["string", "null"] },
+    "consecutive": { "type": ["string", "null"] },
+    "cufe": { "type": ["string", "null"] },
+    "issueDate": { "type": ["string", "null"] },
+    "issueTime": { "type": ["string", "null"] },
+    "dueDate": { "type": ["string", "null"] },
+    "currency": { "type": ["string", "null"] },
+    "environment": { "type": ["string", "null"], "enum": ["Production", "Habilitation", null] },
+    "supplier": {
+      "type": "object",
+      "required": ["nit", "dv", "registrationName", "commercialName", "taxLevelCodes", "city", "department", "countryCode", "email"],
+      "properties": {
+        "nit": { "type": ["string", "null"] },
+        "dv": { "type": ["string", "null"] },
+        "registrationName": { "type": ["string", "null"] },
+        "commercialName": { "type": ["string", "null"] },
+        "taxLevelCodes": { "type": "array", "items": { "type": "string" } },
+        "city": { "type": ["string", "null"] },
+        "department": { "type": ["string", "null"] },
+        "countryCode": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] }
+      }
+    },
+    "customer": {
+      "type": "object",
+      "required": ["identificationType", "identificationNumber", "dv", "registrationName", "email"],
+      "properties": {
+        "identificationType": { "type": ["string", "null"] },
+        "identificationNumber": { "type": ["string", "null"] },
+        "dv": { "type": ["string", "null"] },
+        "registrationName": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["lineExtensionAmount", "taxExclusiveAmount", "taxInclusiveAmount", "allowanceTotalAmount", "chargeTotalAmount", "payableAmount"],
+      "properties": {
+        "lineExtensionAmount": { "$ref": "#/$defs/decimalString" },
+        "taxExclusiveAmount": { "$ref": "#/$defs/decimalString" },
+        "taxInclusiveAmount": { "$ref": "#/$defs/decimalString" },
+        "allowanceTotalAmount": { "$ref": "#/$defs/decimalString" },
+        "chargeTotalAmount": { "$ref": "#/$defs/decimalString" },
+        "payableAmount": { "$ref": "#/$defs/decimalString" }
+      }
+    },
+    "taxes": { "type": "array", "items": { "$ref": "#/$defs/taxEntry" } },
+    "withholdings": { "type": "array", "items": { "$ref": "#/$defs/taxEntry" } },
+    "payment": {
+      "type": ["object", "null"],
+      "required": ["paymentMeansId", "paymentMeansCode", "paymentDueDate"],
+      "properties": {
+        "paymentMeansId": { "type": ["string", "null"] },
+        "paymentMeansCode": { "type": ["string", "null"] },
+        "paymentDueDate": { "type": ["string", "null"] }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lineNumber", "code", "description", "quantity", "unitCode", "unitPrice", "lineTotal", "taxes"],
+        "properties": {
+          "lineNumber": { "type": "integer" },
+          "code": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] },
+          "quantity": { "$ref": "#/$defs/decimalString" },
+          "unitCode": { "type": ["string", "null"] },
+          "unitPrice": { "$ref": "#/$defs/decimalString" },
+          "lineTotal": { "$ref": "#/$defs/decimalString" },
+          "taxes": { "type": "array", "items": { "$ref": "#/$defs/taxEntry" } }
+        }
+      }
+    },
+    "dianValidation": {
+      "type": ["object", "null"],
+      "required": ["validated", "responseCode", "statusDescription", "validationDate"],
+      "properties": {
+        "validated": { "type": "boolean" },
+        "responseCode": { "type": ["string", "null"] },
+        "statusDescription": { "type": ["string", "null"] },
+        "validationDate": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "decimalString": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "taxEntry": {
+      "type": "object",
+      "required": ["code", "name", "taxableAmount", "percent", "taxAmount"],
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": ["string", "null"] },
+        "taxableAmount": { "$ref": "#/$defs/decimalString" },
+        "percent": { "$ref": "#/$defs/decimalString" },
+        "taxAmount": { "$ref": "#/$defs/decimalString" }
+      }
+    }
+  }
+}
