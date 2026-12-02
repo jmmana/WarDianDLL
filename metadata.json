@@ -1,0 +1,5 @@
+{
+  "name": "WarDianDLL",
+  "description": "Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT validation, verification digit calculation, and normalization.",
+  "requestFramePermissions": []
+}

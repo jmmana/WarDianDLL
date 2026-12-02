@@ -1,0 +1,26 @@
+{
+  "name": "wardiandll",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Colombian electronic invoicing tools for .NET, Node.js, and Python.",
+  "type": "module",
+  "workspaces": [
+    "packages/node"
+  ],
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "npm run build --workspace=@warlockcode/dian-helper && tsup server.ts --format esm --out-dir dist",
+    "start": "node dist/server.js",
+    "test": "npm test --workspace=@warlockcode/dian-helper",
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

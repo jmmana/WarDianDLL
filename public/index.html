@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WarDianDLL</title>
+    <meta
+      name="description"
+      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT validation, verification digit calculation, and normalization."
+    />
+    <meta property="og:title" content="WarDianDLL" />
+    <meta
+      property="og:description"
+      content="Colombian electronic invoicing tools for .NET, Node.js, and Python — NIT validation, verification digit calculation, and normalization."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #16835b;
+        --accent-dark: #116647;
+        --danger: #b91c1c;
+        --ok-bg: #ecfdf5;
+        --err-bg: #fef2f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.75rem;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+      }
+      label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--muted);
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+        background: #fff;
+      }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--accent-dark);
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-size: 0.82rem;
+        margin: 12px 0 0;
+        min-height: 72px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .tag-ok {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--ok-bg);
+        color: var(--accent-dark);
+        font-weight: 600;
+      }
+      .tag-err {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--err-bg);
+        color: var(--danger);
+        font-weight: 600;
+      }
+      .contracts-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>WarDianDLL</h1>
+        <p class="subtitle">
+          Colombian electronic invoicing tools (<code>@warlockcode/dian-helper</code>) — offline NIT &amp; verification digit (DV) SDK
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>validateNit(nit, dv?)</h2>
+          <form id="validate-form">
+            <label for="val-nit">NIT</label>
+            <input id="val-nit" type="text" value="000.123-8" required />
+            <label for="val-dv">Explicit DV (optional)</label>
+            <input id="val-dv" type="number" placeholder="Leave blank or enter 0-9" />
+            <button type="submit">Validate NIT</button>
+          </form>
+          <pre id="validate-out"></pre>
+        </section>
+
+        <section class="card">
+          <h2>calculateVerificationDigit(nit)</h2>
+          <form id="calc-form">
+            <label for="calc-nit">Clean NIT (1-15 ASCII digits)</label>
+            <input id="calc-nit" type="text" value="000123" required />
+            <button type="submit">Calculate DV</button>
+          </form>
+          <pre id="calc-out"></pre>
+        </section>
+
+        <section class="card">
+          <h2>normalizeNit(nit, format?)</h2>
+          <form id="norm-form">
+            <label for="norm-nit">NIT</label>
+            <input id="norm-nit" type="text" value="000123" required />
+            <label for="norm-format">Format</label>
+            <select id="norm-format">
+              <option value="digitsOnly">digitsOnly</option>
+              <option value="withDvHyphen">withDvHyphen</option>
+              <option value="withDvCompact">withDvCompact</option>
+              <option value="thousandsFormatted" selected>thousandsFormatted</option>
+            </select>
+            <button type="submit">Normalize NIT</button>
+          </form>
+          <pre id="norm-out"></pre>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="contracts-header">
+          <h2>Shared Contract Vectors (<code>spec/contracts/nit-cases.json</code>)</h2>
+          <span id="contract-summary" class="subtitle">Loading...</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Input NIT</th>
+              <th>Explicit DV</th>
+              <th>Valid</th>
+              <th>Expected DV</th>
+              <th>Clean NIT</th>
+              <th>Error</th>
+              <th>Check</th>
+            </tr>
+          </thead>
+          <tbody id="contracts-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      async function postJson(url, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        return { ok: res.ok, data: await res.json() };
+      }
+
+      async function runValidate() {
+        const nit = document.getElementById("val-nit").value;
+        const dvRaw = document.getElementById("val-dv").value;
+        const payload = dvRaw === "" ? { nit } : { nit, dv: Number(dvRaw) };
+        const result = await postJson("/api/nit/validate", payload);
+        document.getElementById("validate-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function runCalc() {
+        const nit = document.getElementById("calc-nit").value;
+        const result = await postJson("/api/nit/calculate-dv", { nit });
+        document.getElementById("calc-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function runNorm() {
+        const nit = document.getElementById("norm-nit").value;
+        const format = document.getElementById("norm-format").value;
+        const result = await postJson("/api/nit/normalize", { nit, format });
+        document.getElementById("norm-out").textContent = JSON.stringify(result.data, null, 2);
+      }
+
+      async function loadContracts() {
+        const res = await fetch("/api/contracts");
+        const data = await res.json();
+        const summary = document.getElementById("contract-summary");
+        summary.textContent = `${data.passedCount} / ${data.total} passing`;
+
+        const tbody = document.getElementById("contracts-body");
+        tbody.textContent = "";
+        for (const row of data.results) {
+          const tr = document.createElement("tr");
+          const cells = [
+            row.expected.nit,
+            row.expected.dv === null ? "null" : String(row.expected.dv),
+            String(row.actual.isValid),
+            row.actual.expectedDv === undefined ? "null" : String(row.actual.expectedDv),
+            row.actual.cleanNit ?? "null",
+            row.actual.errorCode ?? "null",
+          ];
+          for (const value of cells) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+          }
+          const statusTd = document.createElement("td");
+          const badge = document.createElement("span");
+          badge.className = row.passed ? "tag-ok" : "tag-err";
+          badge.textContent = row.passed ? "PASS" : "FAIL";
+          statusTd.appendChild(badge);
+          tr.appendChild(statusTd);
+          tbody.appendChild(tr);
+        }
+      }
+
+      document.getElementById("validate-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runValidate();
+      });
+      document.getElementById("calc-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCalc();
+      });
+      document.getElementById("norm-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runNorm();
+      });
+
+      runValidate();
+      runCalc();
+      runNorm();
+      loadContracts();
+    </script>
+  </body>
+</html>
